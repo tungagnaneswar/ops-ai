@@ -10,73 +10,51 @@ spring:
       server:
         webmvc:
           routes:
-            # Route to auth-service
+            # Auth Service routes
             - id: auth-service
               uri: ${AUTH_SERVICE_URL:http://localhost:8081}
               predicates:
                 - Path=/api/v1/auth/**
 
-            # Route to user endpoints in auth-service
             - id: users-service
               uri: ${AUTH_SERVICE_URL:http://localhost:8081}
               predicates:
                 - Path=/api/v1/users/**
 
-            # Route to session endpoints in auth-service
             - id: sessions-service
               uri: ${AUTH_SERVICE_URL:http://localhost:8081}
               predicates:
                 - Path=/api/v1/sessions/**
 
-            # Route to incident-service
-            - id: incident-service
-              uri: ${INCIDENT_SERVICE_URL:http://localhost:8082}
+            # Product Service routes
+            - id: product-service
+              uri: ${PRODUCT_SERVICE_URL:http://localhost:8082}
               predicates:
-                - Path=/api/v1/incidents/**, /api/v1/incident/**
+                - Path=/api/v1/products/**
 
-            # Route to team-service
-            - id: team-service
-              uri: ${TEAM_SERVICE_URL:http://localhost:8083}
+            # Order Service routes
+            - id: order-service
+              uri: ${ORDER_SERVICE_URL:http://localhost:8083}
               predicates:
-                - Path=/api/v1/teams/**
+                - Path=/api/v1/orders/**
 
-            # Route to notification-service
+            # Notification Service routes
             - id: notification-service
               uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8084}
               predicates:
                 - Path=/api/v1/notifications/**
 
-            # Route to audit-service
-            - id: audit-service
-              uri: ${AUDIT_SERVICE_URL:http://localhost:8085}
+            # Inventory Service routes
+            - id: inventory-service
+              uri: ${INVENTORY_SERVICE_URL:http://localhost:8085}
               predicates:
-                - Path=/api/v1/audit/**
+                - Path=/api/v1/inventory/**
 
-            # Route to ai-service
-            - id: ai-service
-              uri: ${AI_SERVICE_URL:http://localhost:8086}
-              predicates:
-                - Path=/api/v1/ai/**
+jwt:
+  secret: ${JWT_SECRET:}
 
-            # Route to event-simulator
-            - id: event-simulator
-              uri: ${EVENT_SERVICE_URL:http://localhost:8087}
-              predicates:
-                - Path=/api/v1/events/**
-      routes:
-        - id: auth-service-compat
-          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
-          predicates:
-            - Path=/api/v1/auth/**
-        - id: users-service-compat
-          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
-          predicates:
-            - Path=/api/v1/users/**
-        - id: sessions-service-compat
-          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
-          predicates:
-            - Path=/api/v1/sessions/**
-        - id: incident-service-compat
-          uri: ${INCIDENT_SERVICE_URL:http://localhost:8082}
-          predicates:
-            - Path=/api/v1/incidents/**, /api/v1/incident/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

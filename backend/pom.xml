@@ -4,19 +4,18 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.opsai</groupId>
-    <artifactId>backend-parent</artifactId>
+    <groupId>com.ecommerce</groupId>
+    <artifactId>ecommerce-microservices</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
+    <name>E-Commerce Microservices Platform</name>
 
     <modules>
         <module>api-gateway</module>
         <module>auth-service</module>
-        <module>incident-service</module>
-        <module>team-service</module>
+        <module>product-service</module>
+        <module>order-service</module>
+        <module>inventory-service</module>
         <module>notification-service</module>
-        <module>audit-service</module>
-        <module>ai-service</module>
-        <module>event-simulator</module>
     </modules>
 </project>

@@ -1,6 +1,6 @@
 @echo off
 echo ==============================================================================
-echo Building all 8 OpsAI Backend Microservices with Maven Wrapper...
+echo Building all 6 E-Commerce Microservices with Maven Wrapper...
 echo ==============================================================================
 cd backend
 call .\api-gateway\mvnw.cmd clean package -DskipTests
