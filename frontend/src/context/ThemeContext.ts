@@ -10,7 +10,7 @@ export interface ThemeContextType {
   toggleTheme: () => void;
 }
 
-export const THEME_STORAGE_KEY = 'opsai_theme';
+export const THEME_STORAGE_KEY = 'ecommerce_theme';
 
 export const getSystemTheme = (): ResolvedTheme => {
   if (typeof window !== 'undefined' && window.matchMedia) {
